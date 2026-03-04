@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eu Amo Minha Mulher</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    transition: background 2s ease-in-out;
+}
+
+.overlay {
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 90%;
+}
+
+.coracao {
+    font-size: 70px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    color: #ff2e63;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+#mensagem {
+    margin-top: 20px;
+    white-space: pre-line;
+    font-size: 18px;
+    display: none;
+    color: #1e90ff; /* AZUL BONITO */
+    text-shadow: 0 0 10px rgba(30,144,255,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <div id="inicio">
+        <div class="coracao" onclick="iniciar()">💘</div>
+    </div>
+
+    <div id="mensagem"></div>
+
+</div>
+
+<script>
+
+const texto = `Bella...
+
+Mesmo que eu arrancasse do silêncio todas as palavras que o universo ainda não conheceu,
+mesmo que eu moldasse versos com a própria luz das estrelas,
+ainda assim não existiria idioma capaz de traduzir o que eu sinto por você.
+
+O meu amor por você não é um sentimento — é uma força.
+É algo que me atravessa, que me consome, que me recria toda vez que te vejo sorrir.
+É fogo e abrigo.
+É caos e calma.
+É o infinito se ajoelhando diante de um único nome: o seu.
+
+E se um dia o mundo perdesse todas as cores,
+eu ainda enxergaria o brilho da vida em você.
+
+Porque amar você não é o que eu faço…
+é o que eu sou.
+
+Eu te amo, Bella ❤️
+
+De Lott para Bella ❤️`;
+
+function iniciar() {
+
+    document.getElementById("inicio").style.display = "none";
+
+    document.body.style.background =
+    "url('https://i.ibb.co/8g8F2fp0/1037fccdc33d7435723eabbd1f9158c2.jpg') no-repeat center center/cover";
+
+    setTimeout(() => {
+        const elemento = document.getElementById("mensagem");
+        elemento.style.display = "block";
+
+        let i = 0;
+
+        function digitar() {
+            if (i < texto.length) {
+                elemento.innerHTML += texto.charAt(i);
+                i++;
+                setTimeout(digitar, 30);
+            }
+        }
+
+        digitar();
+
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>
